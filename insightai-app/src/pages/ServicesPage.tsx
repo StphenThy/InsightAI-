@@ -1,8 +1,11 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const ServicesPage: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -52,8 +55,11 @@ const ServicesPage: React.FC = () => {
                 </p>
 
                 <div className="flex gap-2">
-                  <button className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm">
-                    Learn More
+                  <button 
+                    onClick={() => navigate('/linear-regression')}
+                    className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm hover:shadow-lg"
+                  >
+                    Try Now
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -134,8 +140,11 @@ const ServicesPage: React.FC = () => {
                 </p>
 
                 <div className="flex gap-2">
-                  <button className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm">
-                    Learn More
+                  <button 
+                    onClick={() => navigate('/naive-bayes')}
+                    className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm hover:shadow-lg"
+                  >
+                    Try Now
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -215,8 +224,11 @@ const ServicesPage: React.FC = () => {
                 </p>
 
                 <div className="flex gap-2">
-                  <button className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm">
-                    Learn More
+                  <button 
+                    onClick={() => navigate('/knn')}
+                    className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm hover:shadow-lg"
+                  >
+                    Try Now
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -296,8 +308,11 @@ const ServicesPage: React.FC = () => {
                 </p>
 
                 <div className="flex gap-2">
-                  <button className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm">
-                    Learn More
+                  <button 
+                    onClick={() => navigate('/svm')}
+                    className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm hover:shadow-lg"
+                  >
+                    Try Now
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -377,8 +392,11 @@ const ServicesPage: React.FC = () => {
                 </p>
 
                 <div className="flex gap-2">
-                  <button className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm">
-                    Learn More
+                  <button 
+                    onClick={() => navigate('/decision-tree')}
+                    className="bg-gradient-primary text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 text-sm hover:shadow-lg"
+                  >
+                    Try Now
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
