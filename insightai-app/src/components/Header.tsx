@@ -24,9 +24,9 @@ const Header: React.FC = () => {
             <Link to="/services" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               Services
             </Link>
-            <a href="#about" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
+            <Link to="/about" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               About
-            </a>
+            </Link>
             <a href="#contact" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               Contact
             </a>
