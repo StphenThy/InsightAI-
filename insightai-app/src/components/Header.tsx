@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Header: React.FC = () => {
   return (
@@ -17,12 +18,12 @@ const Header: React.FC = () => {
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#home" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
+            <Link to="/" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               Home
-            </a>
-            <a href="#services" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
+            </Link>
+            <Link to="/services" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               Services
-            </a>
+            </Link>
             <a href="#about" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               About
             </a>
