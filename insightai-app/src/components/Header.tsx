@@ -27,9 +27,9 @@ const Header: React.FC = () => {
             <Link to="/about" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               About
             </Link>
-            <a href="#contact" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
+            <Link to="/contact" className="text-gray-700 hover:text-purple-600 transition-colors font-medium text-[15px]">
               Contact
-            </a>
+            </Link>
           </nav>
 
           {/* CTA Button */}
