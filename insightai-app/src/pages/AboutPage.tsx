@@ -254,7 +254,7 @@ const AboutPage: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Dr. Sarah Chen
+                Francis Franklin Bangoy
               </h3>
               <p className="text-gray-600">
                 Chief Data Scientist
@@ -269,7 +269,7 @@ const AboutPage: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Michael Rodriguez
+                Aldwin James Bucio
               </h3>
               <p className="text-gray-600">
                 ML Engineering Lead
@@ -284,7 +284,7 @@ const AboutPage: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Emily Watson
+                Stephen Craine Nailes
               </h3>
               <p className="text-gray-600">
                 Analytics Director
@@ -299,7 +299,7 @@ const AboutPage: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                David Kim
+                Stephen Tohoy
               </h3>
               <p className="text-gray-600">
                 AI Solutions Architect
