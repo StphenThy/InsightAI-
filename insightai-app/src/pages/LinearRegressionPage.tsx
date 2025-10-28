@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import LinearRegressionModal from '../components/LinearRegressionModal';
 
 // Sample dataset for sales forecast
 const salesData = [
@@ -15,13 +16,98 @@ const salesData = [
 
 const LinearRegressionPage: React.FC = () => {
   const [isPredicting, setIsPredicting] = useState(false);
+  const [showInputForm, setShowInputForm] = useState(false);
+  const [chartData, setChartData] = useState(salesData);
+  const [inputValues, setInputValues] = useState({
+    visitorCount: '',
+    promotionLevel: '',
+    avgProductPrice: '',
+    advertisingSpend: '',
+  });
 
   const handlePredict = () => {
+    setShowInputForm(true);
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setInputValues(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleConfirmPrediction = () => {
     setIsPredicting(true);
-    // Simulate prediction process
+    setShowInputForm(false);
+
+    // Simulate prediction process with user inputs using Linear Regression formula
     setTimeout(() => {
+      // Parse input values
+      const visitors = parseFloat(inputValues.visitorCount) || 5000;
+      const promotion = parseFloat(inputValues.promotionLevel) || 15;
+      const price = parseFloat(inputValues.avgProductPrice) || 75;
+      const adSpend = parseFloat(inputValues.advertisingSpend) || 10000;
+      
+      // Linear regression coefficients (simulated weights for each factor)
+      const baselineSales = 20000;
+      const visitorWeight = 5.5;        // Each visitor contributes ~$5.50
+      const promotionWeight = 800;      // Each 1% promotion adds ~$800
+      const priceWeight = 120;          // Each $1 in avg price adds ~$120
+      const adSpendWeight = 2.8;        // Each $1 in ad spend adds ~$2.80
+      
+      // Calculate predicted sales using linear regression formula
+      const predictedSales = Math.round(
+        baselineSales + 
+        (visitors * visitorWeight) + 
+        (promotion * promotionWeight) + 
+        (price * priceWeight) + 
+        (adSpend * adSpendWeight)
+      );
+      
+      // Generate forecast data with variations
+      const newData = [
+        { 
+          month: 'Jan', 
+          actualSales: Math.round(predictedSales * 0.82), 
+          forecast: Math.round(predictedSales * 0.86) 
+        },
+        { 
+          month: 'Feb', 
+          actualSales: Math.round(predictedSales * 0.95), 
+          forecast: Math.round(predictedSales * 0.93) 
+        },
+        { 
+          month: 'Mar', 
+          actualSales: Math.round(predictedSales * 0.88), 
+          forecast: Math.round(predictedSales * 0.89) 
+        },
+        { 
+          month: 'Apr', 
+          actualSales: Math.round(predictedSales * 1.12), 
+          forecast: Math.round(predictedSales * 1.09) 
+        },
+        { 
+          month: 'May', 
+          actualSales: Math.round(predictedSales * 1.01), 
+          forecast: Math.round(predictedSales * 1.04) 
+        },
+        { 
+          month: 'Jun', 
+          actualSales: Math.round(predictedSales * 1.22), 
+          forecast: Math.round(predictedSales * 1.24) 
+        },
+      ];
+      
+      setChartData(newData);
       setIsPredicting(false);
     }, 1500);
+  };
+
+  const handleCancelInput = () => {
+    setShowInputForm(false);
+    setInputValues({
+      visitorCount: '',
+      promotionLevel: '',
+      avgProductPrice: '',
+      advertisingSpend: '',
+    });
   };
 
   return (
@@ -68,7 +154,7 @@ const LinearRegressionPage: React.FC = () => {
             <div className="w-full h-[500px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
-                  data={salesData}
+                  data={chartData}
                   margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -181,6 +267,15 @@ const LinearRegressionPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Linear Regression Modal */}
+      <LinearRegressionModal
+        isOpen={showInputForm}
+        inputValues={inputValues}
+        onInputChange={handleInputChange}
+        onConfirm={handleConfirmPrediction}
+        onCancel={handleCancelInput}
+      />
 
       <Footer />
     </div>

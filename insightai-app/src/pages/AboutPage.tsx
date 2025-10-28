@@ -1,6 +1,10 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import bangoyImg from '../assets/images/profile/bangoy.jpeg';
+import bucioImg from '../assets/images/profile/bucio.jpeg';
+import nailesImg from '../assets/images/profile/nailes.jpeg';
+import tohoyImg from '../assets/images/profile/tohoy.jpeg';
 
 const AboutPage: React.FC = () => {
   return (
@@ -246,12 +250,14 @@ const AboutPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Team Member 1: Dr. Sarah Chen */}
+            {/* Team Member 1: Francis Franklin Bangoy */}
             <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100 flex items-center justify-center">
-                <svg className="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
+              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100">
+                <img 
+                  src={bangoyImg} 
+                  alt="Francis Franklin Bangoy" 
+                  className="w-full h-full object-cover scale-125"
+                />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Francis Franklin Bangoy
@@ -261,12 +267,14 @@ const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Team Member 2: Michael Rodriguez */}
+            {/* Team Member 2: Aldwin James Bucio */}
             <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100 flex items-center justify-center">
-                <svg className="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
+              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100">
+                <img 
+                  src={bucioImg} 
+                  alt="Aldwin James Bucio" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Aldwin James Bucio
@@ -276,12 +284,14 @@ const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Team Member 3: Emily Watson */}
+            {/* Team Member 3: Stephen Craine Nailes */}
             <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100 flex items-center justify-center">
-                <svg className="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
+              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100">
+                <img 
+                  src={nailesImg} 
+                  alt="Stephen Craine Nailes" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Stephen Craine Nailes
@@ -291,12 +301,14 @@ const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Team Member 4: David Kim */}
+            {/* Team Member 4: Stephen Tohoy */}
             <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100 flex items-center justify-center">
-                <svg className="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
+              <div className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-purple-600 overflow-hidden bg-gray-100">
+                <img 
+                  src={tohoyImg} 
+                  alt="Stephen Tohoy" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Stephen Tohoy

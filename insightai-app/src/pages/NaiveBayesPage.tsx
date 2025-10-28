@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import NaiveBayesModal from '../components/NaiveBayesModal';
 
 // Sample dataset for message classification
 const messageData = [
@@ -13,13 +14,116 @@ const messageData = [
 
 const NaiveBayesPage: React.FC = () => {
   const [isPredicting, setIsPredicting] = useState(false);
+  const [showInputForm, setShowInputForm] = useState(false);
+  const [chartData, setChartData] = useState(messageData);
+  const [predictedCategory, setPredictedCategory] = useState<string>('');
+  const [inputValues, setInputValues] = useState({
+    avgSpend: '',
+    purchasesPerMonth: '',
+    daysSinceLastPurchase: '',
+  });
 
   const handlePredict = () => {
+    setShowInputForm(true);
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setInputValues(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleConfirmPrediction = () => {
     setIsPredicting(true);
-    // Simulate prediction process
+    setShowInputForm(false);
+
+    // Simulate prediction process with user inputs
     setTimeout(() => {
+      // Parse input values
+      const avgSpend = parseFloat(inputValues.avgSpend) || 2000;
+      const purchasesPerMonth = parseFloat(inputValues.purchasesPerMonth) || 5;
+      const daysSinceLastPurchase = parseFloat(inputValues.daysSinceLastPurchase) || 10;
+      
+      // Naive Bayes classification logic - Calculate probability scores for each segment
+      let segmentScores = {
+        highValue: 0,
+        regular: 0,
+        occasional: 0,
+        new: 0
+      };
+      
+      // High Value: High spend (>5000), frequent purchases (>8/month), recent activity (<5 days)
+      if (avgSpend > 5000) segmentScores.highValue += 3;
+      else if (avgSpend > 2000) segmentScores.highValue += 1;
+      
+      if (purchasesPerMonth > 8) segmentScores.highValue += 3;
+      else if (purchasesPerMonth > 5) segmentScores.highValue += 1;
+      
+      if (daysSinceLastPurchase < 5) segmentScores.highValue += 3;
+      else if (daysSinceLastPurchase < 10) segmentScores.highValue += 1;
+      
+      // Regular: Moderate spend (1500-5000), regular purchases (4-8/month), active (<15 days)
+      if (avgSpend >= 1500 && avgSpend <= 5000) segmentScores.regular += 3;
+      else if (avgSpend > 1000) segmentScores.regular += 1;
+      
+      if (purchasesPerMonth >= 4 && purchasesPerMonth <= 8) segmentScores.regular += 3;
+      else if (purchasesPerMonth > 3) segmentScores.regular += 1;
+      
+      if (daysSinceLastPurchase >= 5 && daysSinceLastPurchase <= 15) segmentScores.regular += 3;
+      else if (daysSinceLastPurchase < 20) segmentScores.regular += 1;
+      
+      // Occasional: Lower spend (500-1500), occasional purchases (2-4/month), less active (15-30 days)
+      if (avgSpend >= 500 && avgSpend <= 1500) segmentScores.occasional += 3;
+      else if (avgSpend >= 400) segmentScores.occasional += 1;
+      
+      if (purchasesPerMonth >= 2 && purchasesPerMonth <= 4) segmentScores.occasional += 3;
+      else if (purchasesPerMonth > 1) segmentScores.occasional += 1;
+      
+      if (daysSinceLastPurchase >= 15 && daysSinceLastPurchase <= 30) segmentScores.occasional += 3;
+      else if (daysSinceLastPurchase >= 10) segmentScores.occasional += 1;
+      
+      // New: Low spend (<500), few purchases (<=2/month), inactive (>30 days)
+      if (avgSpend < 500) segmentScores.new += 3;
+      else if (avgSpend < 1000) segmentScores.new += 1;
+      
+      if (purchasesPerMonth <= 2) segmentScores.new += 3;
+      else if (purchasesPerMonth <= 3) segmentScores.new += 1;
+      
+      if (daysSinceLastPurchase > 30) segmentScores.new += 3;
+      else if (daysSinceLastPurchase > 20) segmentScores.new += 1;
+      
+      // Pick the category with the highest probability (highest score)
+      const maxScore = Math.max(...Object.values(segmentScores));
+      let predictedSegment = '';
+      
+      if (segmentScores.highValue === maxScore) predictedSegment = 'High Value';
+      else if (segmentScores.regular === maxScore) predictedSegment = 'Regular';
+      else if (segmentScores.occasional === maxScore) predictedSegment = 'Occasional';
+      else predictedSegment = 'New';
+      
+      // Add the user to the predicted category (increment customer count by 1)
+      const newData = messageData.map(item => {
+        if (item.segment === predictedSegment) {
+          return {
+            ...item,
+            customers: item.customers + 1,
+            avgSpend: Math.round((item.avgSpend * item.customers + avgSpend) / (item.customers + 1))
+          };
+        }
+        return item;
+      });
+      
+      setPredictedCategory(predictedSegment);
+      setChartData(newData);
       setIsPredicting(false);
     }, 1500);
+  };
+
+  const handleCancelInput = () => {
+    setShowInputForm(false);
+    setInputValues({
+      avgSpend: '',
+      purchasesPerMonth: '',
+      daysSinceLastPurchase: '',
+    });
   };
 
   return (
@@ -66,7 +170,7 @@ const NaiveBayesPage: React.FC = () => {
             <div className="w-full h-[500px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
-                  data={messageData}
+                  data={chartData}
                   margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -168,6 +272,31 @@ const NaiveBayesPage: React.FC = () => {
               </div>
             </div>
 
+            {/* Prediction Result */}
+            {predictedCategory && (
+              <div className="mt-8 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-green-300 animate-slideUp">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">Prediction Result</h3>
+                    <p className="text-gray-700 text-sm leading-relaxed mb-2">
+                      Based on the behavioral data provided, the customer has been classified as:
+                    </p>
+                    <div className="inline-block bg-green-600 text-white px-6 py-2 rounded-lg font-bold text-lg">
+                      {predictedCategory} Customer
+                    </div>
+                    <p className="text-gray-600 text-xs mt-3">
+                      The customer has been added to the {predictedCategory} segment in the graph above.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Model Info */}
             <div className="mt-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-200">
               <div className="flex items-start gap-4">
@@ -190,6 +319,15 @@ const NaiveBayesPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Naive Bayes Modal */}
+      <NaiveBayesModal
+        isOpen={showInputForm}
+        inputValues={inputValues}
+        onInputChange={handleInputChange}
+        onConfirm={handleConfirmPrediction}
+        onCancel={handleCancelInput}
+      />
 
       <Footer />
     </div>
