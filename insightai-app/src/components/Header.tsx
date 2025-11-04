@@ -31,11 +31,6 @@ const Header: React.FC = () => {
               Contact
             </Link>
           </nav>
-
-          {/* CTA Button */}
-          <button className="bg-gradient-primary text-white px-6 py-2.5 rounded-lg font-semibold transition-all text-[15px]">
-            Get Started
-          </button>
         </div>
       </div>
     </header>

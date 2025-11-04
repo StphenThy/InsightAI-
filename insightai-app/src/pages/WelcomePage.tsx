@@ -1,22 +1,217 @@
-import React from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
-import aiBg from '../assets/images/ai-bg.jpg';
 
-const HomePage: React.FC = () => {
+const WelcomePage: React.FC = () => {
+  const navigate = useNavigate();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Animated stats configuration
+  const stats = [
+    { label: "Forecast Accuracy", value: 98, suffix: "%" },
+    { label: "Transactions Analyzed", value: 50, suffix: "M+" },
+    { label: "Real-time Monitoring", value: 24, suffix: "/7" }
+  ];
+
+  const [counts, setCounts] = useState(stats.map(() => 0));
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  // Particle animation canvas
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+      x: number;
+      y: number;
+      size: number;
+      speedX: number;
+      speedY: number;
+      color: string;
+
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 0.5 - 0.25;
+        this.speedY = Math.random() * 0.5 - 0.25;
+        const colors = ['rgba(99, 102, 241, 0.5)', 'rgba(139, 92, 246, 0.5)', 'rgba(236, 72, 153, 0.5)'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+      }
+
+      draw() {
+        if (!ctx) return;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const particles: Particle[] = [];
+    for (let i = 0; i < 100; i++) {
+      particles.push(new Particle());
+    }
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+
+      // Draw connections
+      particles.forEach((a, i) => {
+        particles.slice(i + 1).forEach(b => {
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 150) {
+            ctx.strokeStyle = `rgba(139, 92, 246, ${0.2 * (1 - distance / 150)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        });
+      });
+
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    const handleResize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Mouse tracking for interactive background
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const stepDuration = duration / steps;
+
+    stats.forEach((stat, index) => {
+      let currentStep = 0;
+      const increment = stat.value / steps;
+
+      const timer = setInterval(() => {
+        currentStep++;
+        setCounts(prev => {
+          const newCounts = [...prev];
+          newCounts[index] = Math.min(currentStep * increment, stat.value);
+          return newCounts;
+        });
+
+        if (currentStep >= steps) {
+          clearInterval(timer);
+        }
+      }, stepDuration);
+    });
+  }, []);
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section
-        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover bg-center pt-20"
-        style={{ backgroundImage: `url(${aiBg})` }}
-      >
-        {/* Background overlay for readability (removed animated blobs) */}
-        <div className="absolute inset-0 bg-black/30 backdrop-blur-md" />
-        {/* Full white blurry overlay for text readability */}
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-sm pointer-events-none" />
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        {/* Animated Gradient Background */}
+        <div 
+          className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 transition-all duration-1000"
+          style={{
+            background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                         linear-gradient(135deg, #f0f9ff 0%, #fae8ff 50%, #fce7f3 100%)`
+          }}
+        />
+
+        {/* Particle Canvas */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 pointer-events-none"
+        />
+        
+        {/* Interactive Animated Blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {/* Blob 1 - Purple */}
+          <div 
+            className="absolute w-[600px] h-[600px] bg-gradient-to-br from-purple-400/30 to-indigo-500/30 rounded-full blur-3xl animate-blob"
+            style={{
+              top: `${20 + mousePosition.y * 0.15}%`,
+              left: `${10 + mousePosition.x * 0.15}%`,
+              animation: 'blob 8s infinite'
+            }}
+          />
+          {/* Blob 2 - Blue */}
+          <div 
+            className="absolute w-[500px] h-[500px] bg-gradient-to-br from-blue-400/30 to-cyan-500/30 rounded-full blur-3xl animate-blob animation-delay-2000"
+            style={{
+              top: `${40 - mousePosition.y * 0.1}%`,
+              right: `${15 + mousePosition.x * 0.1}%`,
+              animation: 'blob 9s infinite 2s'
+            }}
+          />
+          {/* Blob 3 - Pink */}
+          <div 
+            className="absolute w-[550px] h-[550px] bg-gradient-to-br from-pink-400/30 to-rose-500/30 rounded-full blur-3xl animate-blob animation-delay-4000"
+            style={{
+              bottom: `${15 + mousePosition.y * 0.08}%`,
+              left: `${35 - mousePosition.x * 0.08}%`,
+              animation: 'blob 10s infinite 4s'
+            }}
+          />
+          {/* Blob 4 - Violet */}
+          <div 
+            className="absolute w-[450px] h-[450px] bg-gradient-to-br from-violet-400/30 to-purple-500/30 rounded-full blur-3xl animate-blob"
+            style={{
+              bottom: `${30 - mousePosition.y * 0.12}%`,
+              right: `${25 + mousePosition.x * 0.12}%`,
+              animation: 'blob 11s infinite 1s'
+            }}
+          />
+        </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-6xl mx-auto p-10 text-center">
+        <div 
+          className="relative z-10 max-w-6xl mx-auto p-10 text-center transition-transform duration-200"
+          style={{
+            transform: `translate(${(mousePosition.x - 50) * 0.02}px, ${(mousePosition.y - 50) * 0.02}px)`
+          }}
+        >
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-5 py-2.5 rounded-full shadow-sm mb-8">
             <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -40,7 +235,10 @@ const HomePage: React.FC = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-20">
-            <button className="bg-gradient-primary text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+            <button 
+              onClick={() => navigate('/dashboard')}
+              className="bg-gradient-primary text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+            >
               Get Started Free
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -56,18 +254,20 @@ const HomePage: React.FC = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white/60 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-5xl font-bold text-gradient-primary mb-2">98%</div>
-              <div className="text-gray-600 font-medium">Forecast Accuracy</div>
-            </div>
-            <div className="bg-white/60 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-5xl font-bold text-gradient-primary mb-2">50M+</div>
-              <div className="text-gray-600 font-medium">Transactions Analyzed</div>
-            </div>
-            <div className="bg-white/60 backdrop-blur-sm rounded-xl p-6">
-              <div className="text-5xl font-bold text-gradient-primary mb-2">24/7</div>
-              <div className="text-gray-600 font-medium">Real-time Monitoring</div>
-            </div>
+            {stats.map((stat, index) => (
+              <div 
+                key={index} 
+                className="bg-white/70 backdrop-blur-md rounded-2xl p-8 hover:bg-white/90 transition-all hover:scale-110 hover:shadow-2xl border border-purple-200/50 animate-float"
+                style={{
+                  animationDelay: `${index * 0.2}s`
+                }}
+              >
+                <div className="text-5xl font-bold text-gradient-primary mb-2">
+                  {Math.round(counts[index])}{stat.suffix}
+                </div>
+                <div className="text-gray-600 font-medium">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -109,7 +309,7 @@ const HomePage: React.FC = () => {
               </p>
               <div className="inline-flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-full">
                 <div className="w-2 h-2 bg-gradient-primary rounded-full"></div>
-                <span className="text-xs text-purple-700 font-medium">Linear Regression & ANN</span>
+                <span className="text-xs text-purple-700 font-medium">Linear Regression</span>
               </div>
             </div>
 
@@ -182,6 +382,24 @@ const HomePage: React.FC = () => {
               <div className="inline-flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-full">
                 <div className="w-2 h-2 bg-gradient-primary rounded-full"></div>
                 <span className="text-xs text-purple-700 font-medium">Decision Tree</span>
+              </div>
+            </div>
+
+            {/* Advanced Demand Forecasting & Churn Prediction */}
+            <div className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow">
+              <div className="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4">
+                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-bold text-gray-900 mb-3">Demand Forecasting & Churn Prediction</h3>
+              <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+                Advanced multi-variable neural networks for accurate demand forecasting and customer 
+                churn risk assessment.
+              </p>
+              <div className="inline-flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-full">
+                <div className="w-2 h-2 bg-gradient-primary rounded-full"></div>
+                <span className="text-xs text-purple-700 font-medium">Neural Network (ANN)</span>
               </div>
             </div>
           </div>
@@ -381,4 +599,4 @@ const HomePage: React.FC = () => {
   );
 };
 
-export default HomePage;
+export default WelcomePage;
